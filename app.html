@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("pt-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pre-Trade Gate</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>:root{--bg:#0a0f1f;--pn:#141c36;--pn2:#1a2342;--ink:#eef1ff;--mu:#8e9ac0;--ln:#232d52;--ac:#7c8cff;--ac2:#5a6bff;--acx:#0a0f1f;--win:#2ee6a6;--loss:#ff6b81;--wa:#ffc857;--c:var(--ac);color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f6ff;--pn:#fff;--pn2:#f1f3ff;--ink:#12183a;--mu:#5b6590;--ln:#dde2f7;--ac:#4a58e6;--ac2:#3644cf;--acx:#fff;--win:#0f9d6e;--loss:#d63a55;--wa:#a86a0c;color-scheme:light}}:root[data-theme="light"]{--bg:#f4f6ff;--pn:#fff;--pn2:#f1f3ff;--ink:#12183a;--mu:#5b6590;--ln:#dde2f7;--ac:#4a58e6;--ac2:#3644cf;--acx:#fff;--win:#0f9d6e;--loss:#d63a55;--wa:#a86a0c;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 420px at 88% -8%,color-mix(in srgb,var(--ac) 24%,transparent),transparent),radial-gradient(700px 380px at -8% 0,color-mix(in srgb,var(--win) 12%,transparent),transparent),var(--bg);min-height:100vh;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.w{max-width:980px;margin:0 auto;padding:20px 16px 70px}
+h2{font-size:17px;margin:0 0 4px;font-weight:700;letter-spacing:-.01em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+nav{display:flex;gap:4px;background:var(--pn);border:1px solid var(--ln);padding:4px;border-radius:999px;overflow-x:auto}
+nav a{padding:8px 16px;border-radius:999px;color:var(--mu);text-decoration:none;white-space:nowrap;font-weight:600;font-size:14px}
+nav a.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);font-weight:700}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 14px 34px -22px rgba(0,0,0,.55)}
+label.f{display:block;font-size:13px;color:var(--mu);margin:14px 0 5px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--pn2);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+textarea{min-height:76px;resize:vertical}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:12px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);padding:10px 16px}
+button.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:var(--acx);font-weight:700;box-shadow:0 10px 24px -10px var(--ac2)}
+button.d{color:var(--loss);background:transparent}
+.gate.open{--c:var(--win);border-color:color-mix(in srgb,var(--win) 55%,transparent);box-shadow:0 18px 44px -20px color-mix(in srgb,var(--win) 60%,transparent)}
+.ringrow{display:flex;gap:18px;align-items:center;margin:16px 0 6px}
+.ring{width:88px;height:88px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--ln) 0)}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--pn)}
+.ring b{position:relative;font-size:20px;font-weight:800}
+.st{font-weight:800;font-size:22px;letter-spacing:-.02em}.gate.open .st{color:var(--win)}
+.chk{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-top:8px;border:1px solid var(--ln);border-radius:14px;background:var(--pn2);cursor:pointer}
+.chk:has(input:checked){border-color:color-mix(in srgb,var(--win) 55%,transparent)}
+.chk:has(input:checked) span{color:var(--mu)}
+.chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:none;padding:0;border:2px solid var(--mu);border-radius:8px;display:grid;place-items:center;background:transparent}
+.chk input:checked{background:var(--win);border-color:var(--win)}
+.chk input:checked::after{content:"✓";color:var(--acx);font-weight:800;font-size:15px;line-height:1}
+.rs{display:flex;gap:8px}.rs button{flex:1;border-radius:999px}.rs button.on{border-color:transparent;color:var(--acx);font-weight:800}
+.rs .win.on{background:var(--win)}.rs .loss.on{background:var(--loss)}.rs .be.on{background:var(--mu)}
+.note{color:var(--wa);font-size:13px;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.th{padding:0;overflow:hidden;margin:0;transition:transform .15s}.th:hover{transform:translateY(-3px)}
+.th img,.th .ph{width:100%;height:170px;object-fit:cover;display:block;cursor:zoom-in}
+.th .ph{display:grid;place-items:center;color:var(--mu);font-size:13px;background:var(--pn2);cursor:default}
+.th>*:not(img):not(.ph){margin-left:16px;margin-right:16px}.th>:last-child{margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--pn2);border:1px solid var(--ln);font-size:12px;font-weight:600}
+.win-t,.loss-t,.be-t{padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.win-t{color:var(--win);background:color-mix(in srgb,var(--win) 15%,transparent)}
+.loss-t{color:var(--loss);background:color-mix(in srgb,var(--loss) 15%,transparent)}
+.be-t{color:var(--mu);background:var(--pn2)}
+.mu{color:var(--mu);font-size:13px}.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{text-align:left;padding:10px;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--mu);font-size:13px;border-top:0}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi>div{background:var(--pn2);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em}
+.hero{max-width:440px;margin:36px auto;padding:28px}
+.hero h2{font-size:28px;line-height:1.15;letter-spacing:-.03em;margin-bottom:6px}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:16px;z-index:9;cursor:zoom-out}
+.lb img{max-width:100%;max-height:100%;border-radius:12px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;z-index:10;max-width:90%;font-weight:600}
+.empty{color:var(--mu);padding:8px 0}
+@media(max-width:560px){.g2,.g3,.kpi{grid-template-columns:1fr}nav{width:100%;order:3}}
+.tt{width:42px;height:42px;padding:0;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);cursor:pointer}
+.hr{display:flex;align-items:center;gap:8px}
+@media(max-width:560px){.hr .btn:not(.p){display:none}}
+</style></head>
+<body><div class="w">
+<header class="top"><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c8cff"/><stop offset="1" stop-color="#2ee6a6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><path d="M9 22V10l7 5 7-5v12" fill="none" stroke="#0a0f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pre-Trade Gate</span></div><nav id="nav"></nav><div style="display:flex;gap:8px;align-items:center"><span id="out"></span><button id="tt" class="tt" type="button"></button></div></header>
+<main id="v"><div class="empty">Loading…</div></main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* STEP: paste your two values from Supabase > Project Settings > API */
+const SB_URL='PASTE_YOUR_SUPABASE_URL', SB_KEY='PASTE_YOUR_SUPABASE_ANON_KEY';
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=['new','journal','strategies','stats'],TN={new:'New trade',journal:'Journal',strategies:'Strategies',stats:'Stats'};
+const today=()=>new Date().toISOString().slice(0,10);
+const SEED=[
+{name:'Breakout',items:['Higher-timeframe trend agrees','Clear level broken with a strong candle','Retest or confirmation candle','Stop loss placed beyond structure','Risk is 1% or less','No high-impact news within 30 minutes']},
+{name:'Pullback',items:['Trend established on H4','Price pulled back to a key zone','Entry trigger candle formed','Reward is at least 2R','Risk is 1% or less','No high-impact news within 30 minutes']}];
+let sb,U=null,busy=false,S={strategies:[],trades:[]};
+const blank=()=>({sid:'',checks:[],pair:'',dir:'Buy',date:today(),res:'win',r:'',notes:'',shot:null});
+let D=blank(),F={s:'',r:''};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),4000)}
+const fR=x=>(x>0?'+':'')+x.toFixed(2)+'R';
+const lines=v=>v.split('\n').map(x=>x.trim()).filter(Boolean);
+function agg(l){const n=l.length,tot=l.reduce((a,x)=>a+x.r,0),gw=l.filter(x=>x.r>0).reduce((a,x)=>a+x.r,0),gl=-l.filter(x=>x.r<0).reduce((a,x)=>a+x.r,0);
+return{n,wr:n?Math.round(l.filter(x=>x.r>0).length/n*100):0,avg:n?tot/n:0,tot,pf:gl?(gw/gl).toFixed(2):(gw?'∞':'—')}}
+
+async function load(){
+ let a=await sb.from('strategies').select('*').order('created_at');
+ if(a.error){toast(a.error.message);return}
+ if(!a.data.length){const i=await sb.from('strategies').insert(SEED).select();a={data:i.data||[]}}
+ S.strategies=a.data;
+ const t=await sb.from('trades').select('*').order('created_at');S.trades=t.data||[];
+ const paths=S.trades.map(x=>x.shot_path).filter(Boolean);
+ if(paths.length){const u=await sb.storage.from('shots').createSignedUrls(paths,3600),m={};
+  (u.data||[]).forEach(x=>{if(x.signedUrl)m[x.path]=x.signedUrl});S.trades.forEach(x=>x.url=m[x.shot_path])}
+}
+
+function vAuth(){return `<div class="card hero"><h2>Trade the plan, not the mood.</h2><p class="mu" style="margin:0 0 6px">Sign in to your trading journal.</p>
+ <label class="f" for="em">Email</label><input id="em" type="email" autocomplete="email">
+ <label class="f" for="pw">Password (6 or more characters)</label><input id="pw" type="password" autocomplete="current-password">
+ <div class="row"><button data-a="up">Create account</button><button class="p" data-a="in">Sign in</button></div></div>`}
+
+function vNew(){
+ const st=S.strategies.find(x=>x.id===D.sid)||S.strategies[0];
+ if(!st)return '<div class="card empty">Add a strategy first, then come back to run its checklist.</div>';
+ D.sid=st.id;
+ if(D.checks.length!==st.items.length)D.checks=st.items.map(()=>false);
+ const n=D.checks.filter(Boolean).length,tot=st.items.length,open=n===tot;
+ return `<div class="card gate ${open?'open':''}"><h2>1. Before you enter</h2>
+ <label class="f" for="sid">Strategy model</label>
+ <select id="sid" data-sid>${S.strategies.map(s=>`<option value="${s.id}" ${s.id===st.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select>
+ 
+ <div class="ringrow"><div class="ring" style="--p:${tot?n/tot*100:100}"><b>${n}/${tot}</b></div><div><div class="st">${open?'Gate open':'Gate closed'}</div><div class="mu">${open?'All checks passed. You are cleared to trade.':`${tot-n} check${tot-n===1?'':'s'} left before you enter.`}</div></div></div>
+ <div style="margin-top:8px">${st.items.map((it,i)=>`<label class="chk"><input type="checkbox" data-c="${i}" ${D.checks[i]?'checked':''}><span>${esc(it)}</span></label>`).join('')}</div></div>
+ <div class="card"><h2>2. After the trade</h2>
+ <div class="g3"><div><label class="f" for="pair">Pair</label><input id="pair" data-f="pair" placeholder="EURUSD" value="${esc(D.pair)}"></div>
+ <div><label class="f" for="dir">Direction</label><select id="dir" data-f="dir"><option ${D.dir==='Buy'?'selected':''}>Buy</option><option ${D.dir==='Sell'?'selected':''}>Sell</option></select></div>
+ <div><label class="f" for="date">Date</label><input id="date" type="date" data-f="date" value="${esc(D.date)}"></div></div>
+ <label class="f">Result</label>
+ <div class="rs"><button class="win ${D.res==='win'?'on':''}" data-a="res" data-v="win">Profit</button><button class="loss ${D.res==='loss'?'on':''}" data-a="res" data-v="loss">Loss</button><button class="be ${D.res==='be'?'on':''}" data-a="res" data-v="be">Breakeven</button></div>
+ ${D.res==='be'?'':`<label class="f" for="r">Size in R (for example 2 for +2R or a 2R loss)</label><input id="r" type="number" min="0" step="0.1" data-f="r" value="${esc(D.r)}">`}
+ <label class="f" for="notes">Notes (mistakes, emotions, what you saw)</label><textarea id="notes" data-f="notes">${esc(D.notes)}</textarea>
+ <label class="f" for="shot">Screenshot of the executed trade</label>
+ <input id="shot" type="file" accept="image/*" data-file>
+ ${D.shot?`<img src="${D.shot}" alt="Trade screenshot preview" style="max-width:100%;max-height:220px;margin-top:8px;border-radius:7px">`:''}
+ ${open?'':'<p class="note">Checklist incomplete. This trade will be saved and flagged as having skipped checks.</p>'}
+ <div class="row"><span class="mu">Tagged to: ${esc(st.name)} · checklist ${n}/${tot}</span><button class="p" data-a="saveT">Save trade</button></div></div>`}
+
+function vJ(){
+ let l=S.trades.slice().reverse();
+ if(F.s)l=l.filter(x=>x.sname===F.s);if(F.r)l=l.filter(x=>x.res===F.r);
+ const names=[...new Set(S.trades.map(x=>x.sname))];
+ const head=`<div class="g2" style="margin-bottom:14px"><select data-fs aria-label="Filter by strategy"><option value="">All strategies</option>${names.map(n=>`<option ${F.s===n?'selected':''}>${esc(n)}</option>`).join('')}</select>
+ <select data-fr aria-label="Filter by result"><option value="">All results</option><option value="win" ${F.r==='win'?'selected':''}>Profit</option><option value="loss" ${F.r==='loss'?'selected':''}>Loss</option><option value="be" ${F.r==='be'?'selected':''}>Breakeven</option></select></div>`;
+ if(!l.length)return head+`<div class="card empty">${S.trades.length?'No trades match these filters.':'No trades yet. Run a checklist and log your first trade.'}</div>`;
+ return head+`<div class="grid">${l.map(x=>`<div class="card th" style="margin:0">
+ ${x.url?`<img src="${x.url}" alt="${esc(x.pair)} trade screenshot" data-a="lb">`:'<div class="ph">No screenshot</div>'}
+ <div class="row"><b>${esc(x.pair)} · ${esc(x.dir)}</b><span class="${x.res}-t">${x.res==='be'?'Breakeven':fR(x.r)}</span></div>
+ <div class="row"><span class="tag">${esc(x.sname)}</span><span class="mu">${esc(x.trade_date)}</span></div>
+ <div class="mu" style="margin-top:6px">Checklist ${esc(x.score)}${x.full?'':' — skipped checks'}</div>
+ ${x.notes?`<div style="margin-top:6px">${esc(x.notes)}</div>`:''}
+ <div class="row"><span></span><button class="d" data-a="delT" data-id="${x.id}">Delete</button></div></div>`).join('')}</div>`}
+
+function vS(){
+ return S.strategies.map(s=>`<div class="card"><label class="f" for="n${s.id}">Strategy name</label><input id="n${s.id}" data-sn="${s.id}" value="${esc(s.name)}">
+ <label class="f" for="i${s.id}">Checklist (one check per line)</label><textarea id="i${s.id}" data-si="${s.id}" style="min-height:130px">${esc(s.items.join('\n'))}</textarea>
+ <div class="row"><span class="mu">${S.trades.filter(t=>t.strategy_id===s.id).length} trades tagged</span><button class="d" data-a="delS" data-id="${s.id}">Delete strategy</button></div></div>`).join('')+
+ `<div class="card"><h2>Add a strategy model</h2><label class="f" for="nsn">Name</label><input id="nsn" placeholder="Liquidity sweep">
+ <label class="f" for="nsi">Checklist (one check per line)</label><textarea id="nsi"></textarea>
+ <div class="row"><span></span><button class="p" data-a="addS">Add strategy</button></div></div>`}
+
+function eq(){let c=0;const p=S.trades.map(x=>c+=x.r),W=600,H=140,mx=Math.max(0,...p),mn=Math.min(0,...p),sp=(mx-mn)||1,X=i=>p.length>1?i/(p.length-1)*W:W/2,Y=v=>H-8-(v-mn)/sp*(H-16);
+ const d=p.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:150px;margin-top:10px" role="img" aria-label="Cumulative R over time"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ln)" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/><path d="${d} L${X(p.length-1)} ${H} L${X(0)} ${H}Z" fill="var(--ac)" opacity=".14"/><path d="${d}" fill="none" stroke="var(--ac)" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`}
+function vSt(){
+ if(!S.trades.length)return '<div class="card empty">Stats appear once you have logged trades.</div>';
+ const a=agg(S.trades),names=[...new Set(S.trades.map(x=>x.sname))];
+ const row=(n,l)=>{const g=agg(l);return `<tr><td>${esc(n)}</td><td>${g.n}</td><td>${g.wr}%</td><td>${fR(g.avg)}</td><td>${fR(g.tot)}</td><td>${g.pf}</td></tr>`};
+ const th='<tr><th>Group</th><th>Trades</th><th>Win rate</th><th>Avg R</th><th>Total R</th><th>Profit factor</th></tr>';
+ return `<div class="card"><div class="kpi"><div><b>${a.n}</b><span class="mu">Trades</span></div><div><b>${a.wr}%</b><span class="mu">Win rate</span></div><div><b>${fR(a.tot)}</b><span class="mu">Total</span></div></div></div>
+ <div class="card"><h2>Equity curve</h2><div class="mu">Cumulative R across all trades</div>${eq()}</div>
+ <div class="card"><h2>By strategy</h2><div class="tw"><table>${th}${names.map(n=>row(n,S.trades.filter(x=>x.sname===n))).join('')}</table></div></div>
+ <div class="card"><h2>Did the checklist help?</h2><div class="tw"><table>${th}${row('Full checklist',S.trades.filter(x=>x.full))}${row('Skipped checks',S.trades.filter(x=>!x.full))}</table></div></div>`}
+
+function render(){
+ if(!U){$('#nav').innerHTML='';$('#out').innerHTML='';$('#v').innerHTML=vAuth();return}
+ const h=location.hash.slice(1),tab=T.includes(h)?h:'new';
+ $('#nav').innerHTML=T.map(t=>`<a href="#${t}" class="${t===tab?'on':''}">${TN[t]}</a>`).join('');
+ $('#out').innerHTML='<button data-a="out">Sign out</button>';
+ $('#v').innerHTML={new:vNew,journal:vJ,strategies:vS,stats:vSt}[tab]();
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+document.addEventListener('click',async e=>{
+ const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;
+ if(a==='res'){D.res=t.dataset.v;render()}
+ else if(a==='lb'){const d=document.createElement('div');d.className='lb';d.innerHTML=`<img alt="Trade screenshot" src="${t.src}">`;d.onclick=()=>d.remove();document.body.appendChild(d)}
+ else if(a==='in'||a==='up'){
+  const em=$('#em').value.trim(),pw=$('#pw').value;if(!em||pw.length<6){toast('Enter your email and a password of 6 or more characters.');return}
+  const r=a==='in'?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw});
+  if(r.error)toast(r.error.message);else if(a==='up'&&!r.data.session)toast('Account created. Check your email to confirm, then sign in.')}
+ else if(a==='out'){await sb.auth.signOut()}
+ else if(a==='delT'){if(!confirm('Delete this trade?'))return;
+  const x=S.trades.find(q=>q.id===t.dataset.id);if(x&&x.shot_path)await sb.storage.from('shots').remove([x.shot_path]);
+  const r=await sb.from('trades').delete().eq('id',t.dataset.id);if(r.error){toast(r.error.message);return}
+  S.trades=S.trades.filter(q=>q.id!==t.dataset.id);render()}
+ else if(a==='delS'){if(S.strategies.length<2){toast('Keep at least one strategy.');return}
+  if(!confirm('Delete this strategy? Logged trades stay in your journal.'))return;
+  const r=await sb.from('strategies').delete().eq('id',t.dataset.id);if(r.error){toast(r.error.message);return}
+  S.strategies=S.strategies.filter(x=>x.id!==t.dataset.id);S.trades.forEach(x=>{if(x.strategy_id===t.dataset.id)x.strategy_id=null});render()}
+ else if(a==='addS'){const n=$('#nsn').value.trim(),it=lines($('#nsi').value);
+  if(!n||!it.length){toast('Add a name and at least one check.');return}
+  const r=await sb.from('strategies').insert({name:n,items:it}).select();if(r.error){toast(r.error.message);return}
+  S.strategies.push(r.data[0]);render();toast('Strategy added')}
+ else if(a==='saveT'){
+  if(busy)return;const st=S.strategies.find(x=>x.id===D.sid);if(!st)return;
+  if(!D.pair.trim()){toast('Enter the pair you traded.');return}
+  const n=D.checks.filter(Boolean).length,rv=Math.abs(parseFloat(D.r)||0);
+  if(D.res!=='be'&&!rv){toast('Enter the trade size in R.');return}
+  busy=true;t.textContent='Saving…';
+  try{
+   const row={strategy_id:st.id,sname:st.name,pair:D.pair.trim().toUpperCase(),dir:D.dir,trade_date:D.date,res:D.res,r:D.res==='loss'?-rv:D.res==='win'?rv:0,notes:D.notes.trim(),score:n+'/'+st.items.length,full:n===st.items.length};
+   if(D.shot){const b=await (await fetch(D.shot)).blob(),p=U.id+'/'+Date.now()+'.jpg';
+    const up=await sb.storage.from('shots').upload(p,b,{contentType:'image/jpeg'});
+    if(up.error){toast('Upload failed: '+up.error.message);return}row.shot_path=p}
+   const r=await sb.from('trades').insert(row);if(r.error){toast(r.error.message);return}
+   D=blank();D.sid=st.id;await load();location.hash==='#journal'?render():location.hash='journal';toast('Trade saved')
+  }finally{busy=false;if($('#v'))render()}
+ }
+});
+document.addEventListener('change',async e=>{
+ const t=e.target;
+ if(t.dataset.c!==undefined){D.checks[+t.dataset.c]=t.checked;render()}
+ else if(t.dataset.sid!==undefined){D.sid=t.value;D.checks=[];render()}
+ else if(t.dataset.fs!==undefined){F.s=t.value;render()}
+ else if(t.dataset.fr!==undefined){F.r=t.value;render()}
+ else if(t.dataset.sn){const s=S.strategies.find(x=>x.id===t.dataset.sn),v=t.value.trim();
+  if(s&&v){const r=await sb.from('strategies').update({name:v}).eq('id',s.id);if(r.error)toast(r.error.message);else s.name=v}}
+ else if(t.dataset.si){const s=S.strategies.find(x=>x.id===t.dataset.si),it=lines(t.value);
+  if(s&&it.length){const r=await sb.from('strategies').update({items:it}).eq('id',s.id);if(r.error)toast(r.error.message);else s.items=it}else toast('A strategy needs at least one check.')}
+ else if(t.dataset.file!==undefined&&t.files[0]){
+  const fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');
+   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+   D.shot=c.toDataURL('image/jpeg',.72);render()};im.onerror=()=>toast('That file could not be read as an image.');im.src=fr.result};
+  fr.readAsDataURL(t.files[0])}
+});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f)D[f]=e.target.value});
+
+async function start(){if(U)await load();render()}
+(function boot(){
+ if(SB_URL.startsWith('PASTE')||SB_KEY.startsWith('PASTE')){$('#v').innerHTML='<div class="card"><h2>One setup step left</h2><p>Open <b>index.html</b> in a text editor and paste your Supabase URL and anon key near the top of the script.</p></div>';return}
+ sb=supabase.createClient(SB_URL,SB_KEY);
+ sb.auth.onAuthStateChange((_ev,s)=>{const n=s&&s.user?s.user:null;if((n&&n.id)!==(U&&U.id)){U=n;D=blank();start()}});
+ sb.auth.getSession().then(({data})=>{if(!data.session)render()});
+})();
+</script><script>
+(function(){const b=document.getElementById('tt'),r=document.documentElement,mq=matchMedia('(prefers-color-scheme: light)');
+const A='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const sun=A+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const moon=A+'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const cur=()=>r.dataset.theme||(mq.matches?'light':'dark');
+function paint(){const l=cur()==='light';b.innerHTML=l?moon:sun;const t=l?'Switch to dark mode':'Switch to light mode';b.setAttribute('aria-label',t);b.title=t}
+b.onclick=()=>{const n=cur()==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('pt-theme',n)}catch(e){}paint();dispatchEvent(new Event('resize'))};
+mq.addEventListener('change',paint);paint();
+})();
+</script>
+</body></html>
