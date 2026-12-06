@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("pt-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pre-Trade Gate — Trade the plan, not the mood</title>
+<meta name="description" content="A pre-trade checklist and trading journal for forex traders. Check your rules before every entry, log every trade with a screenshot, and see which strategy really pays.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#0a0f1f;--pn:#141c36;--pn2:#1a2342;--ink:#eef1ff;--mu:#8e9ac0;--ln:#232d52;--ac:#7c8cff;--ac2:#5a6bff;--acx:#0a0f1f;--win:#2ee6a6;--loss:#ff6b81;color-scheme:dark}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f4f6ff;--pn:#fff;--pn2:#f1f3ff;--ink:#12183a;--mu:#5b6590;--ln:#dde2f7;--ac:#4a58e6;--ac2:#3644cf;--acx:#fff;--win:#0f9d6e;--loss:#d63a55;color-scheme:light}}:root[data-theme="light"]{--bg:#f4f6ff;--pn:#fff;--pn2:#f1f3ff;--ink:#12183a;--mu:#5b6590;--ln:#dde2f7;--ac:#4a58e6;--ac2:#3644cf;--acx:#fff;--win:#0f9d6e;--loss:#d63a55;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1000px 520px at 85% -6%,color-mix(in srgb,var(--ac) 26%,transparent),transparent),radial-gradient(800px 420px at -8% 4%,color-mix(in srgb,var(--win) 12%,transparent),transparent),var(--bg);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;text-decoration:none}
+header nav{display:flex;gap:26px}header nav a{color:var(--mu);text-decoration:none;font-weight:600;font-size:15px}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;font-weight:700;text-decoration:none;border:1px solid var(--ln);background:var(--pn2)}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:var(--acx);box-shadow:0 12px 28px -12px var(--ac2)}
+.btn.big{padding:14px 26px;font-size:17px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:56px 0 70px}
+h1{font-size:clamp(38px,5.4vw,62px);line-height:1.04;letter-spacing:-.04em;margin:0 0 18px;font-weight:800}
+.lead{font-size:19px;color:var(--mu);max-width:520px;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.fine{color:var(--mu);font-size:14px;margin-top:16px}
+.mock{background:var(--pn);border:1px solid var(--ln);border-radius:20px;box-shadow:0 30px 70px -30px rgba(0,0,0,.65);overflow:hidden}
+.bar{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--ln);color:var(--mu);font-size:12px}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--ln)}.bar span{margin-left:8px}
+.mb{padding:18px}
+.ringrow{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.ring{width:78px;height:78px;border-radius:50%;flex:none;display:grid;place-items:center;position:relative;background:conic-gradient(var(--c,var(--ac)) calc(var(--p)*1%),var(--ln) 0)}
+.ring::before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--pn)}
+.ring b{position:relative;font-size:18px;font-weight:800}
+.st{font-weight:800;font-size:20px;letter-spacing:-.02em}.mu{color:var(--mu);font-size:14px}
+.ck{display:flex;gap:11px;align-items:center;padding:10px 12px;margin-top:7px;border:1px solid var(--ln);border-radius:12px;background:var(--pn2);font-size:14px}
+.ck u{width:20px;height:20px;border-radius:7px;border:2px solid var(--mu);flex:none;text-decoration:none;display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--acx)}
+.ck.on{border-color:color-mix(in srgb,var(--win) 50%,transparent);color:var(--mu)}
+.ck.on u{background:var(--win);border-color:var(--win)}
+.float{position:absolute;right:-14px;bottom:-26px;background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;box-shadow:0 20px 40px -20px rgba(0,0,0,.7);font-size:14px}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.chip.w{padding:2px 10px}
+.win-t{color:var(--win);background:color-mix(in srgb,var(--win) 15%,transparent)}
+.loss-t{color:var(--loss);background:color-mix(in srgb,var(--loss) 15%,transparent)}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 0 40px}
+.strip div{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:18px 20px}
+.strip b{display:block;font-size:20px;letter-spacing:-.02em}.strip span{color:var(--mu);font-size:14px}
+section{padding:56px 0}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+.feat{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding:44px 0}
+.feat.rev .txt{order:2}
+.feat p{color:var(--mu);font-size:17px;margin:0 0 14px;max-width:460px}
+.feat ul{margin:0;padding-left:20px;color:var(--mu)}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ac);margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.th{background:var(--pn2);border:1px solid var(--ln);border-radius:12px;overflow:hidden;font-size:12px}
+.th svg{display:block;width:100%;height:70px}.th div{padding:8px 10px}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kp div{background:var(--pn2);border-radius:12px;padding:10px 12px}.kp b{display:block;font-size:20px;font-weight:800}
+.cmp{display:grid;gap:8px;margin-top:12px;font-size:13px}
+.cmp div{display:grid;grid-template-columns:110px 1fr 42px;gap:10px;align-items:center}
+.cmp i{display:block;height:10px;border-radius:6px;background:var(--win)}.cmp .lo i{background:var(--loss)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+.cal i{aspect-ratio:1;border-radius:8px;background:var(--pn2)}.cal .g{background:color-mix(in srgb,var(--win) 55%,var(--pn2))}.cal .r{background:color-mix(in srgb,var(--loss) 55%,var(--pn2))}
+.note{background:var(--pn2);border-radius:12px;padding:12px 14px;font-size:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.steps div{background:var(--pn);border:1px solid var(--ln);border-radius:18px;padding:22px}
+.steps b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--acx);margin-bottom:12px}
+.steps h3{margin:0 0 6px;font-size:18px}.steps p{margin:0;color:var(--mu);font-size:15px}
+.faq{max-width:760px;margin:26px auto 0}
+details{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;font-size:17px}
+details p{color:var(--mu);margin:10px 0 0}
+.band{text-align:center;background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 30%,var(--pn)),var(--pn));border:1px solid var(--ln);border-radius:26px;padding:56px 24px;margin:20px 0 50px}
+.band p{color:var(--mu);font-size:18px;margin:0 0 24px}
+footer{border-top:1px solid var(--ln);padding:26px 0 40px;color:var(--mu);font-size:14px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p{margin:0;max-width:560px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+@media(max-width:860px){.hero,.feat{grid-template-columns:1fr;gap:34px}.feat.rev .txt{order:0}header nav{display:none}.strip,.steps{grid-template-columns:1fr}.float{right:8px}}
+:root{--sk:rgba(143,162,255,.75)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--sk:#2a3566}}:root[data-theme="light"]{--sk:#2a3566}
+body{position:relative;overflow-x:hidden}
+.w{position:relative;z-index:1}
+.candles{position:absolute;left:0;top:0;width:100%;height:min(820px,110vh);pointer-events:none;opacity:.9;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%,#000 66%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%,#000 66%,transparent 100%)}
+.band{position:relative;overflow:hidden}
+.band .candles{height:100%;opacity:.5;z-index:0}
+.band>*:not(canvas){position:relative;z-index:1}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:28px}
+.bc{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:24px;position:relative;overflow:hidden}
+.bc::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--ac) 35%,transparent),transparent 70%)}
+.bc small{color:var(--ac);font-weight:700;font-size:13px}
+.bc h3{margin:6px 0 8px;font-size:21px;letter-spacing:-.02em}
+.bc p{margin:0;color:var(--mu);font-size:15px;max-width:420px}
+.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px;margin:26px auto 0}
+.plan{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:26px}
+.plan.hot{border-color:color-mix(in srgb,var(--ac) 60%,transparent);box-shadow:0 20px 50px -26px var(--ac2)}
+.plan b{font-size:34px;letter-spacing:-.03em;display:block}
+.plan ul{padding-left:20px;color:var(--mu);margin:14px 0 20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.pills span{padding:10px 18px;border-radius:99px;background:var(--pn);border:1px solid var(--ln);font-weight:700}
+@media(max-width:860px){.bento,.plans{grid-template-columns:1fr}.bc{grid-column:auto!important}}
+.tt{width:42px;height:42px;padding:0;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--ln);background:var(--pn2);color:var(--ink);cursor:pointer}
+.hr{display:flex;align-items:center;gap:8px}
+@media(max-width:560px){.hr .btn:not(.p){display:none}}
+</style></head>
+<body><canvas class="candles" aria-hidden="true"></canvas><div class="w">
+<header>
+ <a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c8cff"/><stop offset="1" stop-color="#2ee6a6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#g)"/><path d="M9 22V10l7 5 7-5v12" fill="none" stroke="#0a0f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Pre-Trade Gate</a>
+ <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a></nav>
+ <div class="hr"><button id="tt" class="tt" type="button"></button><a class="btn" href="app.html">Sign in</a> <a class="btn p" href="app.html">Get started</a></div>
+</header>
+
+<div class="hero" id="top">
+ <div>
+  <h1>Take only the trades your plan allows.</h1>
+  <p class="lead">Run your checklist before every entry. Log each result with a screenshot. See which strategy really makes you money.</p>
+  <div class="cta"><a class="btn p big" href="app.html">Start free</a><a class="btn big" href="#features">See how it works</a></div>
+  <p class="fine">Free to start. Works on your phone and your desktop.</p>
+ </div>
+ <div style="position:relative">
+  <div class="mock"><div class="bar"><i></i><i></i><i></i><span>New trade · Breakout</span></div>
+   <div class="mb">
+    <div class="ringrow"><div class="ring" style="--p:66.6"><b>4/6</b></div><div><div class="st">Gate closed</div><div class="mu">2 checks left before you enter.</div></div></div>
+    <div class="ck on"><u>✓</u>Higher-timeframe trend agrees</div>
+    <div class="ck on"><u>✓</u>Clear level broken with a strong candle</div>
+    <div class="ck on"><u>✓</u>Stop loss placed beyond structure</div>
+    <div class="ck on"><u>✓</u>Risk is 1% or less</div>
+    <div class="ck"><u></u>Retest or confirmation candle</div>
+    <div class="ck"><u></u>No high-impact news within 30 minutes</div>
+   </div></div>
+  <div class="float"><span class="mu">Logged · EURUSD Buy</span><br><span class="chip win-t">+2.1R</span> <span class="mu">Breakout · 6/6</span></div>
+ </div>
+</div>
+
+<div class="strip">
+ <div><b>Rules before entries</b><span>A trade is only logged as clean when every check is ticked.</span></div>
+ <div><b>Proof after exits</b><span>Every result gets a screenshot and a strategy tag.</span></div>
+ <div><b>Numbers that teach</b><span>Win rate, R and profit factor for each strategy.</span></div>
+</div>
+
+<section style="padding-bottom:0">
+ <div style="text-align:center"><h2>Built around your discipline.</h2><p class="lead" style="margin:0 auto">A journal that is designed to keep you honest with your own rules, not to flatter your results.</p></div>
+ <div class="bento">
+  <div class="bc s4"><small>Rules first</small><h3>One checklist for every strategy</h3><p>Write the conditions you need before an entry. The gate stays closed until each one is ticked.</p></div>
+  <div class="bc s2"><small>Proof</small><h3>A screenshot on every trade</h3><p>Win or lose, the chart is saved with the result.</p></div>
+  <div class="bc s2"><small>Fair numbers</small><h3>Results in R</h3><p>Compare strategies by risk, not by account size.</p></div>
+  <div class="bc s4"><small>Discipline report</small><h3>Full checklist vs skipped checks</h3><p>See whether the trades where you followed your plan really did better than the ones where you did not.</p></div>
+  <div class="bc s3"><small>Private</small><h3>Your journal is yours</h3><p>Each account has its own private data and screenshot storage.</p></div>
+  <div class="bc s3"><small>Flexible</small><h3>Trade anywhere, log here</h3><p>Use any broker or platform. You trade there and log here, on phone or desktop.</p></div>
+ </div>
+</section>
+<section id="features" style="padding-top:20px">
+ <div class="feat">
+  <div class="txt"><span class="tag">Pre-trade checklist</span><h2>Your rules, checked before the click.</h2>
+   <p>Build a checklist for each strategy model. The gate stays closed until every item is ticked, so impulse entries have to get past your own rules first.</p>
+   <ul><li>One checklist per strategy</li><li>Skipped checks are flagged on the trade</li><li>Same rules for every trader on your team</li></ul></div>
+  <div class="mock"><div class="bar"><i></i><i></i><i></i><span>Strategies</span></div><div class="mb">
+   <div class="ck on" style="margin-top:0"><u>✓</u><div><b>Breakout</b><div class="mu">6 checks · 24 trades tagged</div></div></div>
+   <div class="ck on"><u>✓</u><div><b>Pullback</b><div class="mu">6 checks · 17 trades tagged</div></div></div>
+   <div class="ck"><u></u><div><b>Liquidity sweep</b><div class="mu">8 checks · 9 trades tagged</div></div></div>
+   <p class="mu" style="margin:12px 0 0">Sample data</p></div></div>
+ </div>
+
+ <div class="feat rev">
+  <div class="txt"><span class="tag">Screenshot journal</span><h2>Every trade, with the chart to prove it.</h2>
+   <p>After each trade, win or lose, upload the screenshot of the execution and tag it to the strategy. Later you can filter to every losing Pullback and see what they had in common.</p>
+   <ul><li>Pair, direction, result and size in R</li><li>Notes for mistakes and emotions</li><li>Filter by strategy and result</li></ul></div>
+  <div class="mock"><div class="bar"><i></i><i></i><i></i><span>Journal</span></div><div class="mb"><div class="cards">
+   <div class="th"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><rect width="100" height="40" fill="#101a2e"/><polyline points="4,32 20,28 34,30 50,18 66,20 82,9 96,6" fill="none" stroke="#2ee6a6" stroke-width="2"/></svg><div><b>EURUSD</b> <span class="chip win-t">+2.1R</span><br><span class="mu">Breakout</span></div></div>
+   <div class="th"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><rect width="100" height="40" fill="#101a2e"/><polyline points="4,8 20,12 34,10 50,22 66,20 82,31 96,34" fill="none" stroke="#ff6b81" stroke-width="2"/></svg><div><b>GBPUSD</b> <span class="chip loss-t">−1R</span><br><span class="mu">Breakout</span></div></div>
+   <div class="th"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><rect width="100" height="40" fill="#101a2e"/><polyline points="4,30 20,26 34,28 50,20 66,22 82,12 96,10" fill="none" stroke="#2ee6a6" stroke-width="2"/></svg><div><b>USDJPY</b> <span class="chip win-t">+1.5R</span><br><span class="mu">Pullback</span></div></div>
+  </div><p class="mu" style="margin:12px 0 0">Sample data</p></div></div>
+ </div>
+
+ <div class="feat">
+  <div class="txt"><span class="tag">Analytics</span><h2>Find out which strategy actually pays.</h2>
+   <p>See your equity curve, win rate and profit factor for each strategy. Then compare trades taken with a full checklist against trades with skipped checks, and let the numbers settle the argument.</p>
+   <ul><li>Equity curve in R</li><li>Stats for every strategy</li><li>Discipline report: full checklist vs skipped</li></ul></div>
+  <div class="mock"><div class="bar"><i></i><i></i><i></i><span>Stats</span></div><div class="mb">
+   <div class="kp"><div><b>61%</b><span class="mu">Win rate</span></div><div><b>2.18</b><span class="mu">Profit factor</span></div><div><b style="color:var(--win)">+14.2R</b><span class="mu">Total</span></div></div>
+   <svg viewBox="0 0 300 80" preserveAspectRatio="none" style="width:100%;height:90px" role="img" aria-label="Sample equity curve"><path d="M0 70 L30 60 L55 64 L90 44 L120 48 L160 30 L195 36 L235 16 L300 8 L300 80 L0 80Z" fill="var(--ac)" opacity=".15"/><path d="M0 70 L30 60 L55 64 L90 44 L120 48 L160 30 L195 36 L235 16 L300 8" fill="none" stroke="var(--ac)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>
+   <div class="cmp"><div><span>Full checklist</span><i style="width:68%"></i><span>68%</span></div><div class="lo"><span>Skipped checks</span><i style="width:31%"></i><span>31%</span></div></div>
+   <p class="mu" style="margin:12px 0 0">Sample data</p></div></div>
+ </div>
+
+ <div class="feat rev">
+  <div class="txt"><span class="tag">Notebook and calendar</span><h2>See your good days and bad days at a glance.</h2>
+   <p>A profit calendar shows each trading day in green or red. Keep your weekly reviews and lessons next to it, so what you learn does not get lost.</p>
+   <ul><li>Daily profit and loss calendar</li><li>Review notes tied to your trades</li></ul></div>
+  <div class="mock"><div class="bar"><i></i><i></i><i></i><span>Calendar</span></div><div class="mb">
+   <div class="cal"><i class="g"></i><i class="g"></i><i class="r"></i><i></i><i class="g"></i><i></i><i></i><i class="g"></i><i class="r"></i><i class="g"></i><i class="g"></i><i class="r"></i><i></i><i></i><i class="g"></i><i class="g"></i><i></i><i class="r"></i><i class="g"></i><i class="g"></i><i></i></div>
+   <div class="note"><b>Weekly review</b><br><span class="mu">Best trades came after a full checklist. Stop moving the stop.</span></div>
+   <p class="mu" style="margin:12px 0 0">Sample data</p></div></div>
+ </div>
+</section>
+
+<section id="how" style="text-align:center">
+ <h2>Three steps for every trade</h2>
+ <div class="steps" style="text-align:left">
+  <div><b>1</b><h3>Check</h3><p>Pick your strategy and tick each rule. The gate opens when your plan is satisfied.</p></div>
+  <div><b>2</b><h3>Trade</h3><p>Take the trade on your own broker and platform, the way you always do.</p></div>
+  <div><b>3</b><h3>Log</h3><p>Upload the screenshot, enter the result in R, and tag the strategy.</p></div>
+ </div>
+</section>
+
+<section style="text-align:center;padding-bottom:10px">
+ <h2>Works with the platform you already use</h2><p class="lead" style="margin:0 auto">Take your trades on your own platform. Pre-Trade Gate is where you check the plan and keep the record.</p>
+ <div class="pills"><span>MetaTrader 5</span><span>MetaTrader 4</span><span>cTrader</span><span>TradingView</span><span>Any broker</span></div>
+</section>
+<section id="plans" style="text-align:center">
+ <h2>Start free. Grow with your team.</h2>
+ <div class="plans" style="text-align:left">
+  <div class="plan hot"><span class="tag">Available now</span><b>Free</b><ul><li>Checklist gate for every strategy</li><li>Screenshot journal</li><li>Stats and equity curve</li></ul><a class="btn p" href="app.html">Start free</a></div>
+  <div class="plan"><span class="tag">Coming soon</span><b>Team</b><ul><li>Shared dashboards for team leads</li><li>Company-wide checklists</li><li>Discipline reports by trader</li></ul><span class="mu">We will announce this when it is ready.</span></div>
+ </div>
+</section>
+<section id="faq" style="padding-top:20px">
+ <h2 style="text-align:center">Questions, answered</h2>
+ <div class="faq">
+  <details><summary>Is it free?</summary><p>You can start for free. Plans for larger teams may be added later.</p></details>
+  <details><summary>Does it place trades for me?</summary><p>No. It is a checklist and journal. You trade on your own broker and platform.</p></details>
+  <details><summary>Does it connect to my broker?</summary><p>Not yet. For now you log each trade yourself with a screenshot. Broker sync is on the wish list.</p></details>
+  <details><summary>Who can see my trades?</summary><p>Only you. Each account has its own private journal and its own private screenshot storage.</p></details>
+  <details><summary>What does “R” mean?</summary><p>R is your risk on a trade. A 2R win made twice what you risked. A −1R loss lost exactly what you risked.</p></details>
+  <details><summary>Can I use it on my phone?</summary><p>Yes. The app works in any modern phone browser, including screenshot upload.</p></details>
+ </div>
+</section>
+
+<div class="band"><canvas class="candles" aria-hidden="true"></canvas><h2>Ready to trade with a plan?</h2><p>Set up your first checklist in a few minutes.</p><a class="btn p big" href="app.html">Get started free</a></div>
+
+<footer><div class="brand" style="font-size:16px">Pre-Trade Gate</div><p>Trading forex involves risk, and you can lose money. This tool is a journal and checklist. It does not give financial advice or place trades.</p></footer>
+</div><script>
+(function(){
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('canvas.candles').forEach(cv=>{
+ const x=cv.getContext('2d');let W,H,cw,gap,cs=[],p=.5,lo=.3,hi=.7,last=performance.now(),run=true,step=170,sk='#8fa2ff';
+ const gen=()=>{const o=p;p=o+(Math.random()-.5)*.13+(.5-o)*.035;cs.push({o,c:p,h:Math.max(o,p)+Math.random()*.05,l:Math.min(o,p)-Math.random()*.05})};
+ const ease=t=>1-Math.pow(1-t,3);
+ function size(){const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0);
+  cw=W<600?9:14;gap=cw*.45;cs=[];p=.5;const n=Math.ceil(W/(cw+gap))+3;for(let i=0;i<n;i++)gen();
+  sk=getComputedStyle(document.documentElement).getPropertyValue('--sk').trim()||sk;if(rm)draw(last)}
+ function draw(now){
+  const u=cw+gap;let s=(now-last)/step;
+  if(s>=1){gen();cs.shift();last=now;s=0}
+  const n=cs.length;let mn=1e9,mx=-1e9;cs.forEach(k=>{mn=Math.min(mn,k.l);mx=Math.max(mx,k.h)});
+  lo+=(mn-lo)*.06;hi+=(mx-hi)*.06;
+  const Y=v=>H*.94-(v-lo)/((hi-lo)||1)*H*.8;
+  x.clearRect(0,0,W,H);x.shadowBlur=0;
+  x.strokeStyle='rgba(120,140,220,.12)';x.lineWidth=1;
+  for(let i=1;i<5;i++){const y=H*i/5;x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke()}
+  cs.forEach((k,i)=>{
+   const g=i===n-1?ease(Math.max(0,s)):1,f=v=>k.o+(v-k.o)*g,cx=W-(n-1-i)*u-u*(1+s),up=k.c>=k.o;
+   const yo=Y(f(k.o)),yc=Y(f(k.c)),yh=Y(f(k.h)),yl=Y(f(k.l)),top=Math.min(yo,yc),bh=Math.max(2,Math.abs(yo-yc));
+   x.shadowBlur=0;x.strokeStyle=up?'#8fa2ff':sk;x.lineWidth=1.5;
+   x.beginPath();x.moveTo(cx+cw/2,yh);x.lineTo(cx+cw/2,yl);x.stroke();
+   if(up){x.fillStyle='#4f6dff';x.shadowColor='rgba(79,109,255,.55)';x.shadowBlur=12}
+   else{x.fillStyle='#04060d';x.strokeStyle=sk}
+   x.beginPath();x.roundRect?x.roundRect(cx,top,cw,bh,2):x.rect(cx,top,cw,bh);x.fill();
+   if(!up){x.lineWidth=1.2;x.stroke()}
+  });
+  x.shadowBlur=0;const ly=Y(cs[n-1].o+(cs[n-1].c-cs[n-1].o)*ease(Math.max(0,s)));
+  x.setLineDash([5,6]);x.strokeStyle='rgba(79,109,255,.55)';x.lineWidth=1;x.beginPath();x.moveTo(0,ly);x.lineTo(W,ly);x.stroke();x.setLineDash([]);
+ }
+ size();addEventListener('resize',size);matchMedia('(prefers-color-scheme: light)').addEventListener('change',size);
+ if(!rm){new IntersectionObserver(e=>{run=e[0].isIntersecting;last=performance.now()}).observe(cv);
+  (function f(t){if(run)draw(t);requestAnimationFrame(f)})(performance.now())}
+});
+})();
+</script>
+<script>
+(function(){const b=document.getElementById('tt'),r=document.documentElement,mq=matchMedia('(prefers-color-scheme: light)');
+const A='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+const sun=A+'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const moon=A+'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+const cur=()=>r.dataset.theme||(mq.matches?'light':'dark');
+function paint(){const l=cur()==='light';b.innerHTML=l?moon:sun;const t=l?'Switch to dark mode':'Switch to light mode';b.setAttribute('aria-label',t);b.title=t}
+b.onclick=()=>{const n=cur()==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('pt-theme',n)}catch(e){}paint();dispatchEvent(new Event('resize'))};
+mq.addEventListener('change',paint);paint();
+})();
+</script>
+</body></html>
